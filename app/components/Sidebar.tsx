@@ -3,16 +3,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Home as HomeIcon, Network, Code2, FileSearch, Briefcase, Send, Menu, X 
 } from 'lucide-react';
-// Added FaFacebook here
 import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter, FaInstagram, FaFacebook } from 'react-icons/fa6';
 
 export default function Sidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+
+  // Automatically open the sidebar on desktop when the page loads
+  useEffect(() => {
+    if (window.innerWidth >= 768) {
+      setIsOpen(true);
+    }
+  }, []);
 
   const navItems = [
     { name: 'Overview', path: '/', icon: <HomeIcon size={20} /> },
@@ -72,10 +78,7 @@ export default function Sidebar() {
             <a href="https://github.com/barnabasmunuhe" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaGithub size={16} /></a>
             <a href="https://www.linkedin.com/in/barnabasmunuhe03/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaLinkedinIn size={16} /></a>
             <a href="https://youtube.com/@princebarney03?si=WptChOk3exhzUNQw" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaYoutube size={16} /></a>
-            
-            {/* ADDED FACEBOOK HERE */}
             <a href="https://facebook.com/princebarnabie/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-blue-600/20 hover:text-blue-500 transition-colors"><FaFacebook size={16} /></a>
-            
             <a href="https://www.instagram.com/princebarnprime/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaInstagram size={16} /></a>
           </div>
 
