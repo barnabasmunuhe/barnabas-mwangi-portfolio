@@ -21,9 +21,19 @@ export default function Sidebar() {
     { name: 'Experience', path: '/experience', icon: <Briefcase size={20} /> },
   ];
 
+  // SMART CLICK LOGIC
   const handleLinkClick = (path: string) => {
-    if (pathname === path) {
+    // Check if the device is a mobile/tablet (less than 768px)
+    const isMobile = window.innerWidth < 768;
+
+    if (isMobile) {
+      // On mobile, always close the sidebar when a link is clicked
       setIsOpen(false);
+    } else {
+      // On desktop, close ONLY if you click the link for the page you are already on
+      if (pathname === path) {
+        setIsOpen(false);
+      }
     }
   };
 
@@ -93,7 +103,7 @@ export default function Sidebar() {
 
         <Link 
           href="/connect" 
-          onClick={() => setIsOpen(false)} // ALWAYS CLOSE ON CLICK
+          onClick={() => setIsOpen(false)} // The Let's Connect button always closes it
           className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold hover:opacity-90 transition-opacity mt-6 shrink-0 text-sm md:text-base"
         >
           Let's Connect <Send size={16} className="md:w-[18px] md:h-[18px]" />
