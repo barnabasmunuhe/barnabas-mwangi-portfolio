@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
-import { FaWhatsapp, FaXTwitter, FaLinkedinIn, FaGithub, FaInstagram, FaYoutube } from 'react-icons/fa6';
+// Added FaFacebook here
+import { FaWhatsapp, FaXTwitter, FaLinkedinIn, FaGithub, FaInstagram, FaYoutube, FaFacebook } from 'react-icons/fa6';
 
 const connections = [
   {
@@ -63,6 +64,17 @@ const connections = [
       { label: "@princebarney03", url: "https://youtube.com/@princebarney03?si=WptChOk3exhzUNQw" }
     ]
   },
+  // ADDED FACEBOOK CARD HERE
+  {
+    name: "Facebook",
+    description: "Connect with me on Facebook.",
+    icon: <FaFacebook size={28} />,
+    color: "hover:border-blue-600/50",
+    bgColor: "bg-blue-600/10",
+    options: [
+      { label: "Prince Barnabie", url: "https://facebook.com/princebarnabie/" }
+    ]
+  },
   {
     name: "Instagram",
     description: "A glimpse into my life.",
@@ -77,7 +89,6 @@ const connections = [
 
 export default function Connect() {
   return (
-    // Changed justify-center to justify-start so it doesn't cut off on mobile
     <div className="p-6 md:p-12 max-w-6xl mx-auto w-full flex flex-col justify-start min-h-full">
       
       <div className="mb-12 mt-4 md:mt-0">
@@ -87,7 +98,6 @@ export default function Connect() {
         </p>
       </div>
 
-      {/* Grid layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
         
         {connections.map((social, index) => (
@@ -95,19 +105,16 @@ export default function Connect() {
             key={index} 
             className={`p-6 rounded-2xl border border-white/10 bg-[#0a0a0c]/60 backdrop-blur-md flex flex-col justify-between transition-all duration-300 ${social.color}`}
           >
-            {/* Header (Icon) */}
             <div className="flex justify-between items-start mb-6">
               <div className={`p-3 rounded-xl ${social.bgColor} text-white`}>
                 {social.icon}
               </div>
             </div>
             
-            {/* Content (Text & Links) */}
             <div>
               <h2 className="text-xl font-bold mb-1 text-white">{social.name}</h2>
               <p className="text-gray-400 text-sm mb-4 leading-relaxed">{social.description}</p>
               
-              {/* Dynamically render the options */}
               <div className="flex flex-col gap-2">
                 {social.options.map((opt, i) => (
                   <a 

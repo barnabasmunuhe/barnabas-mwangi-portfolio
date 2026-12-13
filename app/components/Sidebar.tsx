@@ -7,7 +7,8 @@ import { useState } from 'react';
 import { 
   Home as HomeIcon, Network, Code2, FileSearch, Briefcase, Send, Menu, X 
 } from 'lucide-react';
-import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter, FaInstagram } from 'react-icons/fa6';
+// Added FaFacebook here
+import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter, FaInstagram, FaFacebook } from 'react-icons/fa6';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -21,16 +22,11 @@ export default function Sidebar() {
     { name: 'Experience', path: '/experience', icon: <Briefcase size={20} /> },
   ];
 
-  // SMART CLICK LOGIC
   const handleLinkClick = (path: string) => {
-    // Check if the device is a mobile/tablet (less than 768px)
     const isMobile = window.innerWidth < 768;
-
     if (isMobile) {
-      // On mobile, always close the sidebar when a link is clicked
       setIsOpen(false);
     } else {
-      // On desktop, close ONLY if you click the link for the page you are already on
       if (pathname === path) {
         setIsOpen(false);
       }
@@ -76,6 +72,10 @@ export default function Sidebar() {
             <a href="https://github.com/barnabasmunuhe" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaGithub size={16} /></a>
             <a href="https://www.linkedin.com/in/barnabasmunuhe03/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaLinkedinIn size={16} /></a>
             <a href="https://youtube.com/@princebarney03?si=WptChOk3exhzUNQw" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaYoutube size={16} /></a>
+            
+            {/* ADDED FACEBOOK HERE */}
+            <a href="https://facebook.com/princebarnabie/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-blue-600/20 hover:text-blue-500 transition-colors"><FaFacebook size={16} /></a>
+            
             <a href="https://www.instagram.com/princebarnprime/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-purple-500/20 hover:text-purple-400 transition-colors"><FaInstagram size={16} /></a>
           </div>
 
@@ -103,7 +103,7 @@ export default function Sidebar() {
 
         <Link 
           href="/connect" 
-          onClick={() => setIsOpen(false)} // The Let's Connect button always closes it
+          onClick={() => setIsOpen(false)} 
           className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold hover:opacity-90 transition-opacity mt-6 shrink-0 text-sm md:text-base"
         >
           Let's Connect <Send size={16} className="md:w-[18px] md:h-[18px]" />
