@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { 
   Home as HomeIcon, Network, Code2, FileSearch, Briefcase, Send, Menu, X 
 } from 'lucide-react';
@@ -13,11 +13,6 @@ export default function Sidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false); // Starts closed for full-screen view
 
-  // Auto-close on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
   const navItems = [
     { name: 'Overview', path: '/', icon: <HomeIcon size={20} /> },
     { name: 'Architecture', path: '/architecture', icon: <Network size={20} /> },
@@ -26,9 +21,16 @@ export default function Sidebar() {
     { name: 'Experience', path: '/experience', icon: <Briefcase size={20} /> },
   ];
 
+  // Logic: If you click the link for the page you are ALREADY on, it closes the sidebar.
+  const handleLinkClick = (path: string) => {
+    if (pathname === path) {
+      setIsOpen(false);
+    }
+  };
+
   return (
     <>
-      {/* HAMBURGER BUTTON (Stays fixed in the top left) */}
+      {/* HAMBURGER BUTTON */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className="fixed top-6 left-6 z-[100] p-3 bg-[#18181B]/90 backdrop-blur-md border border-white/10 rounded-xl text-white shadow-lg hover:bg-[#27272A] transition-colors"
@@ -37,7 +39,7 @@ export default function Sidebar() {
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
 
-      {/* SIDEBAR PANEL (Pushes the content) */}
+      {/* SIDEBAR PANEL */}
       <aside className={`
         h-[100dvh] shrink-0
         flex flex-col justify-between 
@@ -76,7 +78,7 @@ export default function Sidebar() {
                 <Link 
                   key={item.name}
                   href={item.path} 
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => handleLinkClick(item.path)} // Uses the new logic
                   className={`flex items-center gap-3 w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl transition-all text-sm md:text-base ${
                     isActive 
                       ? 'bg-gradient-to-r from-purple-900/40 to-transparent border border-purple-500/20 text-purple-300' 
@@ -92,7 +94,7 @@ export default function Sidebar() {
 
         <Link 
           href="/connect" 
-          onClick={() => setIsOpen(false)}
+          onClick={() => handleLinkClick('/connect')} // Uses the new logic
           className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold hover:opacity-90 transition-opacity mt-6 shrink-0 text-sm md:text-base"
         >
           Let's Connect <Send size={16} className="md:w-[18px] md:h-[18px]" />
