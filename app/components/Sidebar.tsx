@@ -41,13 +41,13 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* HAMBURGER BUTTON */}
+      {/* HAMBURGER / CLOSE BUTTON (Icon reduced from 24 to 20) */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className="fixed top-6 left-6 z-[100] p-3 bg-[#18181B]/90 backdrop-blur-md border border-white/10 rounded-xl text-white shadow-lg hover:bg-[#27272A] transition-colors"
         aria-label="Toggle Menu"
       >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
+        {isOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
       {/* SIDEBAR PANEL */}
@@ -104,10 +104,11 @@ export default function Sidebar() {
           </nav>
         </div>
 
+        {/* LET'S CONNECT BUTTON (Changed mt-6 to mt-12 to push it down) */}
         <Link 
           href="/connect" 
           onClick={() => setIsOpen(false)} 
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold hover:opacity-90 transition-opacity mt-6 shrink-0 text-sm md:text-base"
+          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold hover:opacity-90 transition-opacity mt-12 shrink-0 text-sm md:text-base"
         >
           Let's Connect <Send size={16} className="md:w-[18px] md:h-[18px]" />
         </Link>
