@@ -77,11 +77,12 @@ const connections = [
 
 export default function Connect() {
   return (
-    <div className="p-12 max-w-6xl mx-auto w-full flex flex-col justify-center min-h-full">
+    // Changed justify-center to justify-start so it doesn't cut off on mobile
+    <div className="p-6 md:p-12 max-w-6xl mx-auto w-full flex flex-col justify-start min-h-full">
       
-      <div className="mb-12">
-        <h1 className="text-4xl font-extrabold mb-2">Let's Connect</h1>
-        <p className="text-gray-400 text-lg">
+      <div className="mb-12 mt-4 md:mt-0">
+        <h1 className="text-3xl md:text-4xl font-extrabold mb-2">Let's Connect</h1>
+        <p className="text-gray-400 text-base md:text-lg">
           Whether you want to build something, discuss smart contract security, or just say hi—my inbox is always open.
         </p>
       </div>

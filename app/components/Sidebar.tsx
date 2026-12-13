@@ -11,7 +11,7 @@ import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter, FaInstagram } from 'reac
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false); // Starts closed for full-screen view
+  const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
     { name: 'Overview', path: '/', icon: <HomeIcon size={20} /> },
@@ -21,7 +21,6 @@ export default function Sidebar() {
     { name: 'Experience', path: '/experience', icon: <Briefcase size={20} /> },
   ];
 
-  // Logic: If you click the link for the page you are ALREADY on, it closes the sidebar.
   const handleLinkClick = (path: string) => {
     if (pathname === path) {
       setIsOpen(false);
@@ -78,7 +77,7 @@ export default function Sidebar() {
                 <Link 
                   key={item.name}
                   href={item.path} 
-                  onClick={() => handleLinkClick(item.path)} // Uses the new logic
+                  onClick={() => handleLinkClick(item.path)}
                   className={`flex items-center gap-3 w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl transition-all text-sm md:text-base ${
                     isActive 
                       ? 'bg-gradient-to-r from-purple-900/40 to-transparent border border-purple-500/20 text-purple-300' 
@@ -94,7 +93,7 @@ export default function Sidebar() {
 
         <Link 
           href="/connect" 
-          onClick={() => handleLinkClick('/connect')} // Uses the new logic
+          onClick={() => setIsOpen(false)} // ALWAYS CLOSE ON CLICK
           className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold hover:opacity-90 transition-opacity mt-6 shrink-0 text-sm md:text-base"
         >
           Let's Connect <Send size={16} className="md:w-[18px] md:h-[18px]" />
